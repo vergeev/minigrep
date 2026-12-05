@@ -1,6 +1,6 @@
 #!/bin/bash
 
-cargo run -- searchstring example-filename.txt > tests/simple.actual
+cargo run -- searchstring tests/example-filename.txt > tests/simple.actual
 
 diff tests/simple.actual tests/simple.expected
 
