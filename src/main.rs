@@ -12,11 +12,16 @@ fn parse_args(raw_args: Args) -> (String, String) {
     (query, path)
 }
 
+fn read_file(path: &String, contents: &mut String) {
+    let mut file = File::open(path).unwrap();
+    file.read_to_string(contents).unwrap();
+}
+
 fn main() {
     let (query, path) = parse_args(env::args());
-    let mut file = File::open(path).unwrap();
+
     let mut contents = String::new();
-    file.read_to_string(&mut contents).unwrap();
+    read_file(&path, &mut contents);
 
     let lines: Vec<&str> = contents.split("\n").collect();
     for (i, line) in lines.iter().enumerate() {
