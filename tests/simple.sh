@@ -1,7 +1,7 @@
 #!/bin/bash
 
-cargo run -- searchstring tests/example-filename.txt > tests/simple.actual
+cargo run -- searchstring tests/fixtures/example-filename.txt > tests/fixtures/simple.actual
 
-diff tests/simple.actual tests/simple.expected
+diff tests/fixtures/simple.actual tests/fixtures/simple.expected
 
-rm tests/simple.actual
+rm tests/fixtures/simple.actual
