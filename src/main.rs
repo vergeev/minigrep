@@ -1,15 +1,11 @@
 use std::env;
-use std::env::Args;
 use std::fs::File;
 use std::io::Read;
 
-fn parse_args(raw_args: Args) -> (String, String) {
-    let parsed_args: Vec<String> = raw_args.collect();
-
-    let query = parsed_args[1].clone();
-    let path = parsed_args[2].clone();
-
-    (query, path)
+fn parse_args(query: &mut String, path: &mut String) {
+    let parsed_args: Vec<String> = env::args().collect();
+    *query = parsed_args[1].clone();
+    *path = parsed_args[2].clone();
 }
 
 fn read_file(path: &String, contents: &mut String) {
@@ -18,7 +14,9 @@ fn read_file(path: &String, contents: &mut String) {
 }
 
 fn main() {
-    let (query, path) = parse_args(env::args());
+    let mut query = String::new();
+    let mut path = String::new();
+    parse_args(&mut query, &mut path);
 
     let mut contents = String::new();
     read_file(&path, &mut contents);
