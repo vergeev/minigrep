@@ -1,38 +1,40 @@
 use std::env;
-use std::fs::File;
-use std::io::Read;
+use std::env::Args;
+use std::fs;
+use std::process::ExitCode;
 
-fn parse_args(query: &mut String, path: &mut String) {
-    let parsed_args: Vec<String> = env::args().collect();
-    *query = parsed_args[1].clone();
-    *path = parsed_args[2].clone();
+fn parse_args(args: &mut Args) -> (Option<String>, Option<String>) {
+    let mut args = args.skip(1); // skip the name of the binary
+    (args.next(), args.next())
 }
 
-fn read_file(path: &String, contents: &mut String) {
-    let mut file = File::open(path).unwrap();
-    file.read_to_string(contents).unwrap();
-}
-
-fn scan_contents<'a>(query: &String, contents: &'a String, result: &mut Vec<(usize, &'a str)>) {
-    let lines: Vec<&str> = contents.split("\n").collect();
-    for (i, line) in lines.iter().enumerate() {
-        if line.contains(query.as_str()) {
-            result.push((i, line));
+fn main() -> ExitCode {
+    match parse_args(&mut env::args()) {
+        (None, None) => {
+            eprintln!("no query and path params");
+            ExitCode::FAILURE
         }
-    }
-}
-
-fn main() {
-    let mut query = String::new();
-    let mut path = String::new();
-    parse_args(&mut query, &mut path);
-
-    let mut contents = String::new();
-    read_file(&path, &mut contents);
-
-    let mut scan_result: Vec<(usize, &str)> = Vec::new();
-    scan_contents(&query, &contents, &mut scan_result);
-    for (i, line) in scan_result {
-        println!("{}:{}", i, line);
+        (_, None) => {
+            eprintln!("no path param");
+            ExitCode::FAILURE
+        }
+        (None, _) => {
+            eprintln!("path param received, somehow no query param");
+            ExitCode::FAILURE
+        }
+        (Some(query), Some(path)) => match fs::read_to_string(path) {
+            Result::Err(err) => {
+                eprintln!("{}", err);
+                ExitCode::FAILURE
+            }
+            Result::Ok(contents) => {
+                contents
+                    .split("\n")
+                    .enumerate()
+                    .filter(|(_, s)| s.contains(&query))
+                    .for_each(|(i, s)| println!("{}:{}", i, s));
+                ExitCode::SUCCESS
+            }
+        },
     }
 }
