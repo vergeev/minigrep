@@ -13,6 +13,15 @@ fn read_file(path: &String, contents: &mut String) {
     file.read_to_string(contents).unwrap();
 }
 
+fn scan_contents<'a>(query: &String, contents: &'a String, result: &mut Vec<(usize, &'a str)>) {
+    let lines: Vec<&str> = contents.split("\n").collect();
+    for (i, line) in lines.iter().enumerate() {
+        if line.contains(query.as_str()) {
+            result.push((i, line));
+        }
+    }
+}
+
 fn main() {
     let mut query = String::new();
     let mut path = String::new();
@@ -21,10 +30,9 @@ fn main() {
     let mut contents = String::new();
     read_file(&path, &mut contents);
 
-    let lines: Vec<&str> = contents.split("\n").collect();
-    for (i, line) in lines.iter().enumerate() {
-        if line.contains(query.as_str()) {
-            println!("{}:{}", i + 1, line);
-        }
+    let mut scan_result: Vec<(usize, &str)> = Vec::new();
+    scan_contents(&query, &contents, &mut scan_result);
+    for (i, line) in scan_result {
+        println!("{}:{}", i, line);
     }
 }
