@@ -1,15 +1,10 @@
 use std::env;
-use std::env::Args;
 use std::fs;
 use std::process::ExitCode;
 
-fn parse_args(args: &mut Args) -> (Option<String>, Option<String>) {
-    let mut args = args.skip(1); // skip the name of the binary
-    (args.next(), args.next())
-}
-
 fn main() -> ExitCode {
-    match parse_args(&mut env::args()) {
+    let mut args = env::args().skip(1); // skip the name of the binary
+    match (args.next(), args.next()) {
         (Some(query), Some(path)) => match fs::read_to_string(path) {
             Result::Ok(contents) => {
                 contents
