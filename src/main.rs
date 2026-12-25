@@ -4,6 +4,7 @@ use std::process::ExitCode;
 
 fn main() -> ExitCode {
     let mut args = env::args().skip(1); // skip the name of the binary
+    // ignore any remaning arguments for now
     match (args.next(), args.next()) {
         (Some(query), Some(path)) => match fs::read_to_string(path) {
             Result::Ok(contents) => {
@@ -19,16 +20,12 @@ fn main() -> ExitCode {
                 ExitCode::FAILURE
             }
         },
-        (None, None) => {
-            eprintln!("no query and path params");
-            ExitCode::FAILURE
-        }
-        (_, None) => {
+        (Some(_), None) => {
             eprintln!("no path param");
             ExitCode::FAILURE
         }
         (None, _) => {
-            eprintln!("path param received, somehow no query param");
+            eprintln!("need both query and path params");
             ExitCode::FAILURE
         }
     }
