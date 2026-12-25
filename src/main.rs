@@ -10,6 +10,20 @@ fn parse_args(args: &mut Args) -> (Option<String>, Option<String>) {
 
 fn main() -> ExitCode {
     match parse_args(&mut env::args()) {
+        (Some(query), Some(path)) => match fs::read_to_string(path) {
+            Result::Ok(contents) => {
+                contents
+                    .split("\n")
+                    .enumerate()
+                    .filter(|(_, s)| s.contains(&query))
+                    .for_each(|(i, s)| println!("{}:{}", i, s));
+                ExitCode::SUCCESS
+            }
+            Result::Err(err) => {
+                eprintln!("{}", err);
+                ExitCode::FAILURE
+            }
+        },
         (None, None) => {
             eprintln!("no query and path params");
             ExitCode::FAILURE
@@ -22,19 +36,5 @@ fn main() -> ExitCode {
             eprintln!("path param received, somehow no query param");
             ExitCode::FAILURE
         }
-        (Some(query), Some(path)) => match fs::read_to_string(path) {
-            Result::Err(err) => {
-                eprintln!("{}", err);
-                ExitCode::FAILURE
-            }
-            Result::Ok(contents) => {
-                contents
-                    .split("\n")
-                    .enumerate()
-                    .filter(|(_, s)| s.contains(&query))
-                    .for_each(|(i, s)| println!("{}:{}", i, s));
-                ExitCode::SUCCESS
-            }
-        },
     }
 }
