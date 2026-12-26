@@ -18,3 +18,11 @@ fn reports_missing_path_argument() {
     assert!(!output.status.success());
     assert_eq!(String::from_utf8_lossy(&output.stderr), "no path param\n");
 }
+
+#[test]
+fn reports_no_such_file() {
+    let output = common::run_minigrep(["some_query", "tests/fixtures/missing.txt"]);
+
+    assert!(!output.status.success());
+    assert!(!&output.stderr.is_empty());
+}
