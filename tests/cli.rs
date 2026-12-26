@@ -2,9 +2,7 @@ mod common;
 
 #[test]
 fn reports_missing_arguments() {
-    let args: Vec<String> = Vec::new();
-
-    let output = common::run_minigrep(args);
+    let output = common::run_minigrep(std::iter::empty::<&str>());
 
     assert!(!output.status.success());
     assert_eq!(
