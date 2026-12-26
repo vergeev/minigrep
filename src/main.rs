@@ -12,7 +12,7 @@ fn main() -> ExitCode {
                     .split("\n")
                     .enumerate()
                     .filter(|(_, s)| s.contains(&query))
-                    .for_each(|(i, s)| println!("{}:{}", i, s));
+                    .for_each(|(i, s)| println!("{}:{}", i + 1, s));
                 ExitCode::SUCCESS
             }
             Result::Err(err) => {

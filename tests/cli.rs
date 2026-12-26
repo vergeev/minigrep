@@ -33,5 +33,5 @@ fn finds_string_on_the_first_line() {
 
     assert!(output.status.success());
     assert!(output.stderr.is_empty());
-    assert_eq!(String::from_utf8_lossy(&output.stdout), "0:searchstring\n");
+    assert_eq!(String::from_utf8_lossy(&output.stdout), "1:searchstring\n");
 }
