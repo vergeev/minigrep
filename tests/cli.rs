@@ -24,7 +24,7 @@ fn reports_no_such_file() {
     let output = common::run_minigrep(["some_query", "tests/fixtures/missing.txt"]);
 
     assert!(!output.status.success());
-    assert!(!&output.stderr.is_empty());
+    assert!(!output.stderr.is_empty());
 }
 
 #[test]
