@@ -11,5 +11,5 @@ where
     Command::new(executable)
         .args(args)
         .output()
-        .expect("failed to execute the binary")
+        .expect("failed to execute minigrep")
 }
