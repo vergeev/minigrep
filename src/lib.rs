@@ -101,4 +101,16 @@ mod tests {
             [(0, "é")],
         );
     }
+
+    #[test]
+    fn test_no_unicode_normalization() {
+        assert_eq!(
+            sequential_search(
+                "\u{00E9}",         // precomposed é
+                "\u{0065}\u{0301}"  // decomposed é
+            )
+            .collect::<Vec<_>>(),
+            [],
+        );
+    }
 }
