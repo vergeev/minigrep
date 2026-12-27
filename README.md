@@ -10,3 +10,4 @@ Next steps, in no particular order:
 * Parallelization
 * Binary
 * Buffered search
+* path varargs
