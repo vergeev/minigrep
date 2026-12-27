@@ -5,7 +5,7 @@ pub fn sequential_search<'a>(
     haystack
         .split("\n")
         .enumerate()
-        .filter(move |(_, s)| s.contains(&needle))
+        .filter(move |(_, s)| s.contains(needle))
 }
 
 #[cfg(test)]
