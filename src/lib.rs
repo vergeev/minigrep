@@ -56,6 +56,18 @@ mod tests {
     }
 
     #[test]
+    fn finds_query_inside_of_other_words() {
+        assert_eq!(
+            sequential_search(
+                "searchstring",
+                "longersearchstring\nsearch\nstring\nendswithsearchstring\n"
+            )
+            .collect::<Vec<_>>(),
+            [(0, "longersearchstring"), (3, "endswithsearchstring")],
+        );
+    }
+
+    #[test]
     fn returns_all_lines_when_query_is_empty() {
         assert_eq!(
             sequential_search("", "searchstring\nsearch\nstring\nsearchstring\n")
