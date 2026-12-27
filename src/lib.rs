@@ -70,6 +70,14 @@ mod tests {
     }
 
     #[test]
+    fn test_query_larger_than_content() {
+        assert_eq!(
+            sequential_search("searchstring", "search").collect::<Vec<_>>(),
+            [],
+        );
+    }
+
+    #[test]
     fn test_empty_query_for_empty_contents() {
         assert_eq!(sequential_search("", "").collect::<Vec<_>>(), [],);
     }
