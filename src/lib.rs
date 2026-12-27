@@ -13,7 +13,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_finds_single_string() {
+    fn finds_single_matching_string() {
         assert_eq!(
             sequential_search("searchstring", "searchstring\n").collect::<Vec<_>>(),
             [(0, "searchstring")],
@@ -21,7 +21,7 @@ mod tests {
     }
 
     #[test]
-    fn test_finds_single_nothing() {
+    fn returns_nothing_when_content_is_missing() {
         assert_eq!(
             sequential_search("searchstring", "").collect::<Vec<_>>(),
             [],
@@ -29,7 +29,7 @@ mod tests {
     }
 
     #[test]
-    fn test_finds_multiple_strings() {
+    fn finds_multiple_matching_strings() {
         assert_eq!(
             sequential_search(
                 "searchstring",
@@ -41,7 +41,7 @@ mod tests {
     }
 
     #[test]
-    fn test_finds_at_line_boundaries() {
+    fn finds_strings_at_line_boundaries() {
         assert_eq!(
             sequential_search(
                 "searchstring",
@@ -56,7 +56,7 @@ mod tests {
     }
 
     #[test]
-    fn test_finds_empty_strings() {
+    fn returns_all_lines_when_query_is_empty() {
         assert_eq!(
             sequential_search("", "searchstring\nsearch\nstring\nsearchstring\n")
                 .collect::<Vec<_>>(),
@@ -70,7 +70,7 @@ mod tests {
     }
 
     #[test]
-    fn test_query_larger_than_content() {
+    fn returns_no_matches_when_query_is_longer_than_contents() {
         assert_eq!(
             sequential_search("searchstring", "search").collect::<Vec<_>>(),
             [],
@@ -78,12 +78,12 @@ mod tests {
     }
 
     #[test]
-    fn test_empty_query_for_empty_contents() {
+    fn returns_no_matches_when_query_and_content_are_empty() {
         assert_eq!(sequential_search("", "").collect::<Vec<_>>(), [],);
     }
 
     #[test]
-    fn test_cross_platform_line_split() {
+    fn handles_crlf_line_endings() {
         assert_eq!(
             sequential_search(
                 "searchstring",
@@ -95,7 +95,7 @@ mod tests {
     }
 
     #[test]
-    fn test_search_multi_byte_unicode() {
+    fn finds_multi_byte_unicode() {
         assert_eq!(
             sequential_search("é", "\u{0065}\u{0301}").collect::<Vec<_>>(),
             [(0, "é")],
@@ -103,7 +103,7 @@ mod tests {
     }
 
     #[test]
-    fn test_no_unicode_normalization() {
+    fn does_not_normalize_unicode() {
         assert_eq!(
             sequential_search(
                 "\u{00E9}",         // precomposed é
