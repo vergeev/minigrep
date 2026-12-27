@@ -41,6 +41,21 @@ mod tests {
     }
 
     #[test]
+    fn test_finds_at_line_boundaries() {
+        assert_eq!(
+            sequential_search(
+                "searchstring",
+                "searchstring at the beginning\nsearch\nstring\na line that ends with searchstring\n"
+            )
+            .collect::<Vec<_>>(),
+            [
+                (0, "searchstring at the beginning"),
+                (3, "a line that ends with searchstring"),
+            ],
+        );
+    }
+
+    #[test]
     fn test_finds_empty_strings() {
         assert_eq!(
             sequential_search("", "searchstring\nsearch\nstring\nsearchstring\n")
