@@ -1,4 +1,4 @@
-pub fn sequential_materializing_search<'a>(
+pub fn sequential_search<'a>(
     needle: &str,
     haystack: &'a str,
 ) -> impl Iterator<Item = (usize, &'a str)> {
@@ -15,7 +15,7 @@ mod tests {
     #[test]
     fn test_finds_single_string() {
         assert_eq!(
-            sequential_materializing_search("searchstring", "searchstring\n").collect::<Vec<_>>(),
+            sequential_search("searchstring", "searchstring\n").collect::<Vec<_>>(),
             [(0, "searchstring")],
         );
     }
@@ -23,7 +23,7 @@ mod tests {
     #[test]
     fn test_finds_single_nothing() {
         assert_eq!(
-            sequential_materializing_search("searchstring", "").collect::<Vec<_>>(),
+            sequential_search("searchstring", "").collect::<Vec<_>>(),
             [],
         );
     }
@@ -31,7 +31,7 @@ mod tests {
     #[test]
     fn test_finds_multiple_strings() {
         assert_eq!(
-            sequential_materializing_search(
+            sequential_search(
                 "searchstring",
                 "searchstring\nsearch\nstring\nsearchstring\n"
             )
@@ -43,7 +43,7 @@ mod tests {
     #[test]
     fn test_finds_empty_strings() {
         assert_eq!(
-            sequential_materializing_search("", "searchstring\nsearch\nstring\nsearchstring\n")
+            sequential_search("", "searchstring\nsearch\nstring\nsearchstring\n")
                 .collect::<Vec<_>>(),
             [
                 (0, "searchstring"),
@@ -57,16 +57,13 @@ mod tests {
 
     #[test]
     fn test_empty_query_for_empty_contents() {
-        assert_eq!(
-            sequential_materializing_search("", "").collect::<Vec<_>>(),
-            [(0, ""),],
-        );
+        assert_eq!(sequential_search("", "").collect::<Vec<_>>(), [(0, ""),],);
     }
 
     #[test]
     fn test_split_only_by_unix_endline() {
         assert_eq!(
-            sequential_materializing_search(
+            sequential_search(
                 "searchstring",
                 "searchstring\r\nsearch\r\nstring\r\nsearchstring\r\n"
             )
@@ -78,7 +75,7 @@ mod tests {
     #[test]
     fn test_search_multi_byte_unicode() {
         assert_eq!(
-            sequential_materializing_search("é", "\u{0065}\u{0301}").collect::<Vec<_>>(),
+            sequential_search("é", "\u{0065}\u{0301}").collect::<Vec<_>>(),
             [(0, "é")],
         );
     }

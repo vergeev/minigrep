@@ -9,7 +9,7 @@ fn main() -> ExitCode {
     match (args.next(), args.next()) {
         (Some(query), Some(path)) => match fs::read_to_string(path) {
             Result::Ok(contents) => {
-                minigrep::sequential_materializing_search(&query, &contents)
+                minigrep::sequential_search(&query, &contents)
                     .for_each(|(i, s)| println!("{}:{}", i + 1, s));
                 ExitCode::SUCCESS
             }
